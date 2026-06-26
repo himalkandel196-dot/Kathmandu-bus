@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b6e4f" />
+  <title>Kathmandu Valley Bus Guide | Routes, Fares & Bus Stops</title>
+  <meta name="description" content="Find bus routes, fares, bus stops and travel information for Kathmandu Valley public transport: Sajha Yatayat, Nepal Yatayat, electric buses, microbuses and more." />
+  <meta name="keywords" content="Kathmandu bus, Sajha Yatayat, Nepal Yatayat, bus routes Nepal, Kathmandu public transport, bus fare Nepal" />
+  <meta name="author" content="Kathmandu Valley Bus Guide" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kathmandu Valley Bus Guide" />
+  <meta property="og:description" content="Find bus routes, fares and stops across Kathmandu Valley." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://example.com/" />
+  <link rel="preconnect" href="https://unpkg.com" />
+
+  <!-- Leaflet (OpenStreetMap) -->
+  <link rel="stylesheet" href="style.css" />
+
+
+  <!-- Structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kathmandu Valley Bus Guide",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Any",
+    "description": "Find bus routes, fares and stops across Kathmandu Valley public transport."
+  }
+  </script>
+</head>
+<body>
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header glass" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Kathmandu Valley Bus Guide home">
+        <span class="brand-icon" aria-hidden="true">🚌</span>
+        <span class="brand-text">Kathmandu <strong>Bus Guide</strong></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#finder">Route Finder</a>
+        <a href="#fares">Fares</a>
+        <a href="#map-section">Map</a>
+        <a href="#companies">Companies</a>
+        <a href="#emergency">Emergency</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="theme-icon-light" aria-hidden="true">☀️</span>
+          <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <h1 class="hero-title">Travel smart across <span class="accent">Kathmandu Valley</span></h1>
+        <p class="hero-subtitle">Find buses, routes, fares and stops for Sajha Yatayat, Nepal Yatayat, electric buses, microbuses and more.</p>
+
+        <form class="search-card glass" id="heroSearchForm" autocomplete="off">
+          <div class="autocomplete-field">
+            <label for="fromInput">From</label>
+            <input type="text" id="fromInput" name="from" placeholder="Starting location" aria-label="Starting location" />
+            <ul class="autocomplete-list" id="fromList" role="listbox"></ul>
+          </div>
+
+          <button type="button" class="swap-btn" id="swapBtn" aria-label="Swap locations" title="Swap">⇅</button>
+
+          <div class="autocomplete-field">
+            <label for="toInput">To</label>
+            <input type="text" id="toInput" name="to" placeholder="Destination" aria-label="Destination" />
+            <ul class="autocomplete-list" id="toList" role="listbox"></ul>
+          </div>
+
+          <button type="submit" class="btn btn-primary find-btn">Find Route</button>
+        </form>
+
+        <div class="recent-chips" id="recentSearches" aria-label="Recent searches"></div>
+      </div>
+    </section>
+
+    <!-- ============ ROUTE FINDER RESULTS ============ -->
+    <section class="section" id="finder">
+      <div class="container">
+        <h2 class="section-title">Route Finder</h2>
+        <p class="section-lead">Choose your start and destination to see recommended buses, time, distance, stops and fare.</p>
+        <div id="routeResults" class="route-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ MAP ============ -->
+    <section class="section section-alt" id="map-section">
+      <div class="container">
+        <h2 class="section-title">Interactive Map</h2>
+        <p class="section-lead">Route, bus stops, start and destination on OpenStreetMap.</p>
+        <div id="map" class="map" role="application" aria-label="Route map"></div>
+      </div>
+    </section>
+
+    <!-- ============ FARE SYSTEM ============ -->
+    <section class="section" id="fares">
+      <div class="container">
+        <h2 class="section-title">Fare System</h2>
+        <div class="fare-grid">
+          <div class="fare-table-wrap glass">
+            <h3>Distance-based Fare</h3>
+            <table class="fare-table">
+              <thead><tr><th>Distance</th><th>Fare</th></tr></thead>
+              <tbody id="fareTableBody"></tbody>
+            </table>
+            <p class="note">Student discount: <strong>45% off</strong> with a valid Student Card.</p>
+          </div>
+
+          <div class="fare-calc glass">
+            <h3>Fare Calculator</h3>
+            <label for="distanceInput">Distance (km)</label>
+            <input type="number" id="distanceInput" min="0" step="0.5" placeholder="e.g. 8.5" />
+            <label class="checkbox-row">
+              <input type="checkbox" id="studentCard" /> I have a Student Card (45% off)
+            </label>
+            <button class="btn btn-primary" id="calcFareBtn" type="button">Calculate Fare</button>
+            <div class="fare-output" id="fareOutput" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPANIES ============ -->
+    <section class="section section-alt" id="companies">
+      <div class="container">
+        <h2 class="section-title">Bus Companies</h2>
+        <div class="company-grid" id="companyGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ ROUTES LIST ============ -->
+    <section class="section" id="routes">
+      <div class="container">
+        <h2 class="section-title">Popular Routes</h2>
+        <div class="search-inline">
+          <input type="text" id="routeSearch" placeholder="Search routes or stops..." aria-label="Search routes" />
+        </div>
+        <div class="routes-grid" id="routesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ EMERGENCY ============ -->
+    <section class="section section-alt" id="emergency">
+      <div class="container">
+        <h2 class="section-title">Emergency Information</h2>
+        <div class="emergency-grid">
+          <div class="emergency-card glass">
+            <h3>🚔 Traffic Police</h3>
+            <p>Hotline: <a href="tel:103">103</a></p>
+            <p>MTPD: <a href="tel:014228435">01-4228435</a></p>
+          </div>
+          <div class="emergency-card glass">
+            <h3>📞 Emergency Contacts</h3>
+            <p>Police: <a href="tel:100">100</a></p>
+            <p>Ambulance: <a href="tel:102">102</a></p>
+            <p>Fire: <a href="tel:101">101</a></p>
+          </div>
+          <div class="emergency-card glass">
+            <h3>🎒 Lost & Found</h3>
+            <p>Report lost items at the nearest bus park office or call the operator hotline.</p>
+            <p>Sajha Yatayat: <a href="tel:014331020">01-4331020</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ROUTE DETAILS MODAL ============ -->
+  <div class="modal" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card glass">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Kathmandu Valley Bus Guide</h4>
+        <p>Your companion for public transport across the valley.</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#home">About</a></li>
+          <li><a href="#emergency">Contact</a></li>
+          <li><a href="#" id="privacyLink">Privacy Policy</a></li>
+          <li><a href="#" id="termsLink">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p>Routes and fares are indicative and may change. Confirm with operators before travel.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Kathmandu Valley Bus Guide. Built for the community.</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
